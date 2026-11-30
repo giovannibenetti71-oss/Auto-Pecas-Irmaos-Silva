@@ -456,4 +456,5 @@ onAuthStateChanged(auth, async (user) => {
         $("senha").value = "";
     }
     loadingEl.classList.add("done");
+    
 });
