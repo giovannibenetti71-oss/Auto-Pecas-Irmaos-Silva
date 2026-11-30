@@ -19,8 +19,6 @@ import {
 const firebaseConfig = {
     apiKey: "AIzaSyBR-9CtLbm0T-yJor-lQD_dzvp5M2hmAAA",
     authDomain: "auto-pecas-irmaos-silva.firebaseapp.com",
-    // Confira esta URL em Firebase > Realtime Database (aba "Dados").
-    // Se o banco não foi criado nos EUA, ela será diferente.
     databaseURL: "https://auto-pecas-irmaos-silva-default-rtdb.firebaseio.com",
     projectId: "auto-pecas-irmaos-silva",
     storageBucket: "auto-pecas-irmaos-silva.firebasestorage.app",
@@ -37,7 +35,6 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
 
-// Ofertas atuais do site (usadas para pré-preencher o painel na primeira vez)
 const OFERTAS_PADRAO = {
     1: { titulo: "Reservatório de Água Marvini M738", descricao: "", precoOriginal: 61, precoDesconto: 55, desconto: 10, whatsapp: "https://wa.me/5511947616214?text=Quero%20o%20Reservat%C3%B3rio%20Marvini", imagem: "img/reservatorio.jpg" },
     2: { titulo: "Óleo Radnaq 20W50 (1L)", descricao: "", precoOriginal: 33, precoDesconto: 28, desconto: 15, whatsapp: "https://wa.me/5511947616214?text=Quero%20o%20%C3%93leo%20Radnaq", imagem: "img/oleo.jpg" },
@@ -65,6 +62,7 @@ const statusIcone = $("statusIcone");
 const statusLabel = $("statusLabel");
 const btnAbrir = $("btnAbrir");
 const btnFechar = $("btnFechar");
+const btnAuto = $("btnAuto");
 const contadorAtual = $("contadorAtual");
 const btnReiniciarContador = $("btnReiniciarContador");
 
@@ -90,7 +88,6 @@ function formatPreco(n) {
 
 function resolverImagem(url) {
     if (!url) return "";
-    // Imagens locais (img/...) ficam na raiz do site; o painel está em /admin
     return /^https?:\/\//i.test(url) ? url : "../" + url.replace(/^\/+/, "");
 }
 
@@ -169,7 +166,6 @@ function construirSlots() {
     }
 }
 
-// Calcula a % automaticamente quando os dois preços são preenchidos
 function configurarCalculoDesconto(i) {
     const original = $(`original-${i}`);
     const promo = $(`desconto-preco-${i}`);
@@ -195,7 +191,6 @@ function configurarWidget(i) {
             return;
         }
 
-        // Cria o widget uma vez por slot e reaproveita
         if (!btn._widget) {
             btn._widget = cloudinary.createUploadWidget(
                 {
@@ -242,7 +237,6 @@ function atualizarPreview(i, url) {
 // Carregar / preencher / salvar
 // ---------------------------------------------------------------
 function normalizarDados(data) {
-    // O Realtime Database pode devolver array (chaves 1..5) ou objeto
     const resultado = {};
     if (!data) return resultado;
     Object.entries(data).forEach(([k, v]) => {
@@ -358,41 +352,53 @@ loginForm.addEventListener("submit", async (e) => {
 logoutBtn.addEventListener("click", () => signOut(auth)); 
 
 // ---------------------------------------------------------------
-// Status da loja (aberta/fechada)
+// Status da loja (Aberto / Fechado / Automático)
 // ---------------------------------------------------------------
-function atualizarUIStatus(aberta) {
+function atualizarUIStatus(overrideValue) {
     if (!statusIcone) return;
 
-    if (aberta) {
+    // Desabilita todos primeiro
+    btnAbrir.disabled = false;
+    btnFechar.disabled = false;
+    btnAuto.disabled = false;
+    
+    // Reseta estilos visuais
+    statusLabel.style.color = "";
+
+    if (overrideValue === "aberto") {
         statusIcone.textContent = "🟢";
-        statusLabel.textContent = "Loja Aberta";
+        statusLabel.textContent = "Forçado Aberto";
         statusLabel.style.color = "#25d366";
         btnAbrir.disabled = true;
-        btnFechar.disabled = false;
-    } else {
+    } else if (overrideValue === "fechado") {
         statusIcone.textContent = "🔴";
-        statusLabel.textContent = "Loja Fechada";
+        statusLabel.textContent = "Forçado Fechado";
         statusLabel.style.color = "#e63946";
-        btnAbrir.disabled = false;
         btnFechar.disabled = true;
+    } else {
+        statusIcone.textContent = "🔄";
+        statusLabel.textContent = "Automático (Seg-Sex 8h-18h | Sáb 8h-13h)";
+        statusLabel.style.color = "#007bff";
+        btnAuto.disabled = true;
     }
 }
 
-async function setStatusLoja(aberta) {
+async function setStatusLoja(overrideValue) {
     try {
-        await set(ref(db, "status/lojaAberta"), aberta);
+        await set(ref(db, "status/override"), overrideValue);
     } catch (err) {
         console.error("Erro ao salvar status:", err);
         alert("Erro ao salvar status. Verifique as regras do Firebase.");
     }
 }
 
-if (btnAbrir) btnAbrir.addEventListener("click", () => setStatusLoja(true));
-if (btnFechar) btnFechar.addEventListener("click", () => setStatusLoja(false));
+if (btnAbrir) btnAbrir.addEventListener("click", () => setStatusLoja("aberto"));
+if (btnFechar) btnFechar.addEventListener("click", () => setStatusLoja("fechado"));
+if (btnAuto) btnAuto.addEventListener("click", () => setStatusLoja("auto"));
 
-onValue(ref(db, "status/lojaAberta"), (snap) => {
-    const aberta = snap.exists() ? snap.val() : false;
-    atualizarUIStatus(aberta);
+onValue(ref(db, "status/override"), (snap) => {
+    const override = snap.exists() ? snap.val() : "auto";
+    atualizarUIStatus(override);
 });
 
 // ---------------------------------------------------------------
