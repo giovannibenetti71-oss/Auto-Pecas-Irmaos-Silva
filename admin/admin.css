@@ -5,8 +5,10 @@
     --primary: #e63946;
     --primary-dark: #d62828;
     --success: #2a9d8f;
+    --info: #007bff;
+    --info-dark: #0056b3;
     --border: #e0e0e0;
-    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
 * {
@@ -52,12 +54,17 @@ body {
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.3s, opacity 0.3s;
+    transition: background 0.3s, opacity 0.3s, transform 0.2s;
+}
+
+.btn:active {
+    transform: scale(0.98);
 }
 
 .btn:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+    transform: none;
 }
 
 .btn-primary {
@@ -128,6 +135,7 @@ body {
     padding: 35px 30px;
     border-radius: 15px;
     box-shadow: var(--shadow);
+    border-top: 5px solid var(--primary);
 }
 
 .login-card h1 {
@@ -282,60 +290,40 @@ body {
     min-width: 220px;
 }
 
-/* ---------- Responsivo ---------- */
-@media (max-width: 768px) {
-    .topbar {
-        padding: 12px 15px;
-    }
-
-    .slots {
-        grid-template-columns: 1fr;
-    }
-
-    .row {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .row > div:last-child {
-        grid-column: 1 / -1;
-    }
-
-    .actions .btn {
-        width: 100%;
-    }
-
-    /* ========== STATUS DA LOJA ========== */
+/* ========== STATUS DA LOJA ========== */
 .status-card {
     background: #fff;
     border-radius: 12px;
     padding: 24px;
     margin-bottom: 24px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
     text-align: center;
+    border: 1px solid var(--border);
 }
 
 .status-card h2 {
     margin-bottom: 8px;
-    color: #e63946;
+    color: var(--primary);
+    font-size: 1.3rem;
 }
 
 .status-desc {
     color: #666;
     margin-bottom: 16px;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
 }
 
 .status-display {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     font-weight: bold;
     margin: 12px 0 20px;
-}
-
-.status-display span {
-    transition: color 0.3s;
+    padding: 10px 20px;
+    background: var(--bg);
+    border-radius: 8px;
+    border: 1px solid var(--border);
 }
 
 .status-actions {
@@ -363,16 +351,34 @@ body {
     background: #d62828 !important;
 }
 
+.btn-auto {
+    background: var(--info) !important;
+    color: #fff !important;
+}
+
+.btn-auto:hover:not(:disabled) {
+    background: var(--info-dark) !important;
+}
+
 .btn-abrir:disabled,
-.btn-fechar:disabled {
+.btn-fechar:disabled,
+.btn-auto:disabled {
     opacity: 0.4;
     cursor: not-allowed;
 }
+
 #contadorAtual {
     font-family: monospace;
     font-size: 1.4rem;
     font-weight: bold;
-    color: #e63946;
+    color: var(--primary);
 }
 
+/* ---------- Responsivo ---------- */
+@media (max-width: 768px) {
+    .topbar { padding: 12px 15px; }
+    .slots { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr 1fr; }
+    .row > div:last-child { grid-column: 1 / -1; }
+    .actions .btn { width: 100%; }
 }
