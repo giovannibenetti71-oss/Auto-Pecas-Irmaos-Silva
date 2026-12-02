@@ -8,6 +8,53 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
+    <!-- ================= DADOS ESTRUTURADOS (SCHEMA.ORG) ================= -->
+    <!-- Este código ajuda o Google a entender o negócio e melhora o SEO Local -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AutoPartsStore",
+      "name": "AutoPeças Irmãos Silva",
+      "image": "https://giovannibenetti71-oss.github.io/Auto-Pecas-Irmaos-Silva/img/logocar.jpg", 
+      "@id": "https://giovannibenetti71-oss.github.io/Auto-Pecas-Irmaos-Silva/",
+      "url": "https://giovannibenetti71-oss.github.io/Auto-Pecas-Irmaos-Silva/",
+      "telephone": "+551141819350",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Comendador Dante Carraro, 256",
+        "addressLocality": "Carapicuíba",
+        "addressRegion": "SP",
+        "postalCode": "06390-000",
+        "addressCountry": "BR"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "08:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "08:00",
+          "closes": "13:00"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/autopecasirmaossilva/"
+      ]
+    }
+    </script>
+    <!-- =================================================================== -->
+
     <style>
     /* ================= VARIÁVEIS E TEXTURAS ================= */
     :root {
@@ -777,7 +824,7 @@
                 <a href="#ofertas" class="btn btn-primary">
                     Ver Ofertas <i class="fa-solid fa-arrow-down"></i>
                 </a>
-                <a href="tel:+5511947616214" class="btn btn-outline">
+                <a href="tel:+551141819350" class="btn btn-outline">
                     <i class="fa-solid fa-phone"></i> Ligar Agora
                 </a>
             </div>
@@ -951,13 +998,13 @@
         <h2>Contato & Orçamento</h2>
         
         <div class="contato-info">
+            <a href="https://wa.me/551141819350" target="_blank">
+                <i class="fa-brands fa-whatsapp" style="color: var(--accent); font-size: 1.5rem;"></i> 
+                (11) 4181-9350
+            </a>
             <a href="https://wa.me/5511947616214" target="_blank">
                 <i class="fa-brands fa-whatsapp" style="color: var(--accent); font-size: 1.5rem;"></i> 
                 (11) 94761-6214
-            </a>
-            <a href="tel:+5511947616214">
-                <i class="fa-solid fa-phone" style="color: #007bff; font-size: 1.5rem;"></i> 
-                Ligar para a loja
             </a>
         </div>
 
@@ -973,6 +1020,10 @@
                     <div class="form-group">
                         <label for="carro">Modelo do Carro</label>
                         <input type="text" id="carro" placeholder="Ex: Gol 1.6 2015" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="placa">Placa do Veículo</label>
+                        <input type="text" id="placa" placeholder="Ex: ABC-1234 ou ABC1D23" required>
                     </div>
                     <div class="form-group">
                         <label for="servico">O que você procura?</label>
@@ -1016,7 +1067,7 @@
             <div class="footer-info">
                 <h3>AutoPeças Irmãos Silva</h3>
                 <p><i class="fa-solid fa-location-dot"></i> Av. Comendador Dante Carraro, 256 - Cidade Ariston </p>
-                <p><i class="fa-solid fa-phone"></i> (11) 94761-6214</p>
+                <p><i class="fa-brands fa-whatsapp"></i> (11) 4181-9350 | (11) 94761-6214</p>
                 <p><i class="fa-solid fa-clock"></i> Seg-Sex 8h às 18h | Sáb 8h às 13h</p>
             </div>
             <div class="footer-links">
@@ -1048,10 +1099,10 @@
         <a href="https://www.instagram.com/autopecasirmaossilva/" class="fab fab-instagram" target="_blank" title="Nosso Instagram">
             <i class="fa-brands fa-instagram"></i>
         </a>
-        <a href="https://wa.me/5511947616214" class="fab fab-whatsapp" target="_blank" title="Fale conosco no WhatsApp">
+        <a href="#" id="fabWhatsapp" class="fab fab-whatsapp" target="_blank" title="Fale conosco no WhatsApp">
             <i class="fa-brands fa-whatsapp"></i>
         </a>
-        <a href="tel:+5511947616214" class="fab fab-phone" title="Ligar para a loja">
+        <a href="tel:+551141819350" class="fab fab-phone" title="Ligar para a loja">
             <i class="fa-solid fa-phone"></i>
         </a>
     </div>
@@ -1104,7 +1155,7 @@
             <p>De acordo com a Lei Geral de Proteção de Dados (LGPD), você tem o direito de acessar, corrigir ou excluir suas informações pessoais a qualquer momento. Para isso, basta entrar em contato conosco.</p>
 
             <h3>6. Contato</h3>
-            <p>Se você tiver dúvidas sobre como lidamos com dados do usuário e informações pessoais, entre em contato conosco pelo WhatsApp: (11) 94761-6214.</p>
+            <p>Se você tiver dúvidas sobre como lidamos com dados do usuário e informações pessoais, entre em contato conosco pelo WhatsApp: (11) 4181-9350 ou (11) 94761-6214.</p>
             
             <p style="margin-top: 30px; font-size: 0.85rem; opacity: 0.6;">Última atualização: 2026.</p>
         </div>
@@ -1185,29 +1236,64 @@
             });
         });
 
-        // Formulário de Orçamento Rápido
+        // ================= SISTEMA DE RODÍZIO DO WHATSAPP =================
+        // ATENÇÃO: Substitua os números abaixo pelos números dos funcionários (com 55 e DDD)
+        const whatsappNumbers = [
+            "551141819350", // Funcionário 1 
+            "5511947616214" // Funcionário 2 
+        ];
+
+        function getNextWhatsappNumber() {
+            // Pega o índice salvo no navegador, se não existir começa no 0
+            let currentIndex = parseInt(localStorage.getItem('whatsappIndex')) || 0;
+            
+            // Se por acaso o índice for maior que a lista (ex: apagaram um número), reseta
+            if (currentIndex >= whatsappNumbers.length) currentIndex = 0;
+            
+            const phone = whatsappNumbers[currentIndex];
+            
+            // Prepara o próximo índice (se for o último, volta pro primeiro)
+            currentIndex = (currentIndex + 1) % whatsappNumbers.length;
+            
+            // Salva de volta no navegador
+            localStorage.setItem('whatsappIndex', currentIndex);
+            
+            return phone;
+        }
+
+        // Configura o botão flutuante do WhatsApp para usar o rodízio também
+        document.getElementById('fabWhatsapp').addEventListener('click', function(e) {
+            e.preventDefault();
+            const numeroDestino = getNextWhatsappNumber();
+            window.open('https://wa.me/' + numeroDestino + '?text=Olá! Vim pelo site e gostaria de um atendimento.', '_blank');
+        });
+
+        // Formulário de Orçamento Rápido com Rodízio e Placa
         document.getElementById('formOrcamento').addEventListener('submit', function(e) {
             e.preventDefault();
             var nome = document.getElementById('nome').value;
             var carro = document.getElementById('carro').value;
+            var placa = document.getElementById('placa').value.toUpperCase(); // Deixa a placa em maiúscula
             var servico = document.getElementById('servico').value;
             var msg = document.getElementById('mensagem').value;
             
-            var texto = `*Orçamento via Site*%0A%0A*Nome:* ${nome}%0A*Carro:* ${carro}%0A*Procurando:* ${servico}%0A*Detalhes:* ${msg || 'Não informado'}`;
+            var texto = `*Orçamento via Site*%0A%0A*Nome:* ${nome}%0A*Carro:* ${carro}%0A*Placa:* ${placa}%0A*Procurando:* ${servico}%0A*Detalhes:* ${msg || 'Não informado'}`;
             
-            window.open('https://wa.me/5511947616214?text=' + texto, '_blank');
+            // Pega o próximo número da fila
+            const numeroDestino = getNextWhatsappNumber();
+            
+            window.open('https://wa.me/' + numeroDestino + '?text=' + texto, '_blank');
             this.reset();
         });
 
         // ================= LÓGICA DE COOKIES E PRIVACIDADE =================
         
-        // Verifica se o usuário já aceitou os cookies
         window.addEventListener('DOMContentLoaded', () => {
             const consent = localStorage.getItem('cookieConsent');
             if (!consent) {
                 setTimeout(() => {
                     document.getElementById('cookieBanner').classList.add('show');
-                }, 2000); // Aparece 2 segundos após o carregamento
+                }, 2000);
             }
         });
 
@@ -1224,15 +1310,14 @@
         function openPrivacy(event) {
             if(event) event.preventDefault();
             document.getElementById('privacyModal').classList.add('show');
-            document.body.style.overflow = 'hidden'; // Trava o scroll do fundo
+            document.body.style.overflow = 'hidden';
         }
 
         function closePrivacy() {
             document.getElementById('privacyModal').classList.remove('show');
-            document.body.style.overflow = ''; // Destrava o scroll
+            document.body.style.overflow = '';
         }
 
-        // Fecha o modal ao clicar fora da caixa de texto
         document.getElementById('privacyModal').addEventListener('click', function(e) {
             if (e.target === this) {
                 closePrivacy();
@@ -1264,11 +1349,11 @@
         const timerEl = document.getElementById("timer");
 
         const OFERTAS_FALLBACK = [
-            { titulo: "Reservatório de Água Marvini", precoOriginal: 61, precoDesconto: 55, desconto: 10, whatsapp: "https://wa.me/5511947616214?text=Quero%20o%20Reservat%C3%B3rio%20Marvini", imagem: "img/reservatorio.jpg" },
-            { titulo: "Óleo Radnaq 20W50 (1L)", precoOriginal: 33, precoDesconto: 28, desconto: 15, whatsapp: "https://wa.me/5511947616214?text=Quero%20o%20%C3%93leo%20Radnaq", imagem: "img/oleo.jpg" },
-            { titulo: "Pasta Pinheiro Desengraxante", precoOriginal: 61, precoDesconto: 49, desconto: 20, whatsapp: "https://wa.me/5511947616214?text=Quero%20a%20Pasta%20Pinheiro", imagem: "img/pasta.jpg" },
-            { titulo: "Kit Capa Correia Dofab 1595", precoOriginal: 61, precoDesconto: 55, desconto: 10, whatsapp: "https://wa.me/5511947616214?text=Quero%20o%20Kit%20Capa%20Dofab", imagem: "img/kitcapa.jpg" },
-            { titulo: "Spray Preto Brilhante Radnaq", precoOriginal: 30, precoDesconto: 25, desconto: 17, whatsapp: "https://wa.me/5511947616214?text=Quero%20o%20Spray%20Radnaq", imagem: "img/spray.jpg" }
+            { titulo: "Reservatório de Água Marvini", precoOriginal: 61, precoDesconto: 55, desconto: 10, whatsapp: "https://wa.me/551141819350?text=Quero%20o%20Reservat%C3%B3rio%20Marvini", imagem: "img/reservatorio.jpg" },
+            { titulo: "Óleo Radnaq 20W50 (1L)", precoOriginal: 33, precoDesconto: 28, desconto: 15, whatsapp: "https://wa.me/551141819350?text=Quero%20o%20%C3%93leo%20Radnaq", imagem: "img/oleo.jpg" },
+            { titulo: "Pasta Pinheiro Desengraxante", precoOriginal: 61, precoDesconto: 49, desconto: 20, whatsapp: "https://wa.me/551141819350?text=Quero%20a%20Pasta%20Pinheiro", imagem: "img/pasta.jpg" },
+            { titulo: "Kit Capa Correia Dofab 1595", precoOriginal: 61, precoDesconto: 55, desconto: 10, whatsapp: "https://wa.me/551141819350?text=Quero%20o%20Kit%20Capa%20Dofab", imagem: "img/kitcapa.jpg" },
+            { titulo: "Spray Preto Brilhante Radnaq", precoOriginal: 30, precoDesconto: 25, desconto: 17, whatsapp: "https://wa.me/551141819350?text=Quero%20o%20Spray%20Radnaq", imagem: "img/spray.jpg" }
         ];
 
         function esc(valor) {
@@ -1291,7 +1376,7 @@
             
             container.innerHTML = ofertas.map((o) => {
                 const img = urlSegura(o.imagem, true);
-                const wa = urlSegura(o.whatsapp, false) || "https://wa.me/5511947616214";
+                const wa = urlSegura(o.whatsapp, false) || "https://wa.me/551141819350";
                 const desconto = Number(o.desconto) > 0 ? `<span class="badge">${esc(o.desconto)}% OFF</span>` : "";
                 const descricao = o.descricao ? `<p class="desc">${esc(o.descricao)}</p>` : "";
                 const antigo = o.precoOriginal ? `<p class="old-price">${preco(o.precoOriginal)}</p>` : "";
